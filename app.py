@@ -273,8 +273,6 @@ def teacher_dashboard():
         "teacher_dashboard.html",
         requests=requests
     )
-
-
 # Teacher clicks a student to view full attendance
 @app.route("/teacher-student/<int:student_id>")
 def teacher_student_attendance(student_id):
@@ -430,8 +428,12 @@ def admin_dashboard():
         "admin_dashboard.html",
         students=students,
         search=search
-    )
-
+        )
+@app.route("/logout")
+def logout():
+    session.pop("student_logged_in", None)
+    session.pop("student_id", None)
+    return redirect(url_for("student_login"))
 
 
 @app.route("/admin-logout")
