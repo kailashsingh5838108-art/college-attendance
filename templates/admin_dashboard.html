@@ -1,0 +1,376 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f6fc;
+            color: #1e293b;
+        }
+
+        .admin-layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 235px;
+            background: #123b75;
+            color: white;
+            padding: 28px 18px;
+            flex-shrink: 0;
+        }
+
+        .sidebar h2 {
+            margin: 0 0 8px;
+            font-size: 23px;
+        }
+
+        .sidebar p {
+            color: #d6e5ff;
+            font-size: 13px;
+            margin-bottom: 35px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 13px 12px;
+            margin: 8px 0;
+            border-radius: 8px;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #24549a;
+        }
+
+        .main-content {
+            flex: 1;
+            min-width: 0;
+            padding: 30px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        .topbar h1 {
+            margin: 0;
+            color: #123b75;
+            font-size: 28px;
+        }
+
+        .logout-btn {
+            background: #dc3545;
+            color: white;
+            padding: 11px 18px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .welcome-card {
+            background: linear-gradient(120deg, #174a91, #3478d4);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+        }
+
+        .welcome-card h2 {
+            margin: 0 0 8px;
+        }
+
+        .welcome-card p {
+            margin: 0;
+            color: #e5efff;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 22px;
+            border-radius: 13px;
+            box-shadow: 0 4px 14px #193c7010;
+            border: 1px solid #e2e8f0;
+        }
+
+        .stat-card p {
+            margin: 0 0 10px;
+            color: #64748b;
+        }
+
+        .stat-card h2 {
+            margin: 0;
+            color: #174a91;
+            font-size: 30px;
+        }
+
+        .students-card {
+            background: white;
+            padding: 24px;
+            border-radius: 14px;
+            box-shadow: 0 4px 14px #193c7010;
+            border: 1px solid #e2e8f0;
+        }
+
+        .students-card h2 {
+            margin-top: 0;
+            color: #123b75;
+        }
+
+        .search-form {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .search-form input {
+            flex: 1;
+            min-width: 200px;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 11px 16px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .search-btn {
+            background: #1d5eae;
+            color: white;
+        }
+
+        .show-btn {
+            background: #e8eef8;
+            color: #174a91;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 550px;
+        }
+
+        th {
+            background: #eaf1fc;
+            color: #174a91;
+            text-align: left;
+        }
+
+        th, td {
+            padding: 14px 12px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        tr:hover td {
+            background: #f8faff;
+        }
+
+        .delete-btn {
+            background: #dc3545;
+            color: white;
+        }
+
+        .empty-message {
+            background: #f8fafc;
+            padding: 18px;
+            border-radius: 8px;
+            color: #64748b;
+        }
+
+        .footer-link {
+            display: inline-block;
+            margin-top: 22px;
+            color: #174a91;
+            text-decoration: none;
+        }
+
+        @media (max-width: 700px) {
+            .admin-layout {
+                display: block;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 18px;
+            }
+
+            .sidebar p {
+                margin-bottom: 15px;
+            }
+
+            .main-content {
+                padding: 18px;
+            }
+
+            .topbar h1 {
+                font-size: 23px;
+            }
+
+            .students-card {
+                padding: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<div class="admin-layout">
+
+    <aside class="sidebar">
+        <h2>College Portal</h2>
+        <p>Administration Panel</p>
+
+        <a href="{{ url_for('admin_dashboard') }}" class="active">
+            Admin Dashboard
+        </a>
+
+        <a href="{{ url_for('admin_logout') }}">
+            Logout
+        </a>
+
+        <a href="{{ url_for('home') }}">
+            Back to Home
+        </a>
+    </aside>
+
+    <main class="main-content">
+
+        <div class="topbar">
+            <h1>Admin Dashboard</h1>
+            <a class="logout-btn" href="{{ url_for('admin_logout') }}">
+                Logout
+            </a>
+        </div>
+
+        <section class="welcome-card">
+            <h2>Welcome, Admin!</h2>
+            <p>Manage registered students and their account information.</p>
+        </section>
+
+        <section class="stats-grid">
+            <div class="stat-card">
+                <p>Total Registered Students</p>
+                <h2>{{ students|length }}</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Student Management</p>
+                <h2>Active</h2>
+            </div>
+        </section>
+
+        <section class="students-card">
+            <h2>All Registered Students</h2>
+            <p>Search students by name or roll number.</p>
+
+            <form
+                class="search-form"
+                action="{{ url_for('admin_dashboard') }}"
+                method="GET"
+            >
+                <input
+                    type="text"
+                    name="search"
+                    placeholder="Search by Name or Roll Number"
+                    value="{{ search }}"
+                >
+
+                <button class="btn search-btn" type="submit">
+                    Search
+                </button>
+
+                <a class="btn show-btn"
+                   href="{{ url_for('admin_dashboard') }}">
+                    Show All
+                </a>
+            </form>
+
+            {% if students %}
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Roll Number</th>
+                            <th>Class</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                    {% for student in students %}
+                        <tr>
+                            <td>{{ student.name }}</td>
+                            <td>{{ student.roll_number }}</td>
+                            <td>{{ student.class_name }}</td>
+                            <td>
+                                <form
+                                    action="{{ url_for('delete_student', student_id=student.id) }}"
+                                    method="POST"
+                                    onsubmit="return confirm('Are you sure you want to delete this student?');"
+                                >
+                                    <button
+                                        class="btn delete-btn"
+                                        type="submit"
+                                    >
+                                        Delete
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+                <p class="empty-message">
+                    No students registered yet.
+                </p>
+            {% endif %}
+        </section>
+
+    </main>
+</div>
+</body>
+</html>

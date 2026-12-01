@@ -1,0 +1,453 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard | College Portal</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        body {
+            background: #f1f5fb;
+        }
+
+        .student-layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .student-sidebar {
+            width: 235px;
+            flex-shrink: 0;
+            padding: 26px 16px;
+            color: white;
+            background: #12346b;
+        }
+
+        .student-brand {
+            font-size: 21px;
+            font-weight: bold;
+            padding: 8px 10px 25px;
+            border-bottom: 1px solid #35548a;
+        }
+
+        .student-nav {
+            display: grid;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        .student-nav a {
+            display: block;
+            color: #e5edff;
+            text-decoration: none;
+            padding: 12px;
+            border-radius: 8px;
+        }
+
+        .student-nav a:hover,
+        .student-nav a.active {
+            background: #2563eb;
+            color: white;
+        }
+
+        .student-main {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .student-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            padding: 20px 30px;
+            background: white;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .student-header h2 {
+            margin: 0;
+            color: #12346b;
+        }
+
+        .student-content {
+            max-width: 1200px;
+            margin: auto;
+            padding: 30px;
+        }
+
+        .welcome-card {
+            padding: 28px;
+            border-radius: 16px;
+            color: white;
+            background: linear-gradient(120deg, #1d4ed8, #3b82f6);
+        }
+
+        .welcome-card h1 {
+            color: white;
+            margin: 0 0 10px;
+        }
+
+        .welcome-card p {
+            margin-bottom: 0;
+        }
+
+        .student-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px 25px;
+            margin-top: 18px;
+        }
+
+        .student-panel {
+            margin-top: 25px;
+            padding: 24px;
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 15px;
+            box-shadow: 0 5px 18px rgba(15, 23, 42, 0.04);
+        }
+
+        .student-panel h2 {
+            margin-top: 0;
+            color: #12346b;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .summary-card {
+            padding: 20px;
+            border-radius: 12px;
+            background: #eff6ff;
+            border: 1px solid #dbeafe;
+        }
+
+        .summary-card span {
+            display: block;
+            color: #475569;
+            font-size: 14px;
+        }
+
+        .summary-card strong {
+            display: block;
+            margin-top: 8px;
+            font-size: 25px;
+            color: #1d4ed8;
+            overflow-wrap: anywhere;
+        }
+
+        .student-content input {
+            width: 100%;
+            margin: 6px 0 16px;
+        }
+
+        .student-content button {
+            background: #2563eb;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            padding: 13px 20px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .student-content button:hover {
+            background: #1d4ed8;
+        }
+
+        .student-table-wrap {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .student-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        .student-table th,
+        .student-table td {
+            padding: 13px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+            white-space: nowrap;
+        }
+
+        .student-table th {
+            color: #12346b;
+            background: #eff6ff;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 5px 11px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .status-approved {
+            color: #166534;
+            background: #dcfce7;
+        }
+
+        .status-rejected {
+            color: #991b1b;
+            background: #fee2e2;
+        }
+
+        .status-pending {
+            color: #92400e;
+            background: #fef3c7;
+        }
+
+        .student-footer {
+            text-align: center;
+            padding: 25px;
+            color: #64748b;
+        }
+
+        @media (max-width: 950px) {
+            .summary-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 650px) {
+            .student-layout {
+                display: block;
+            }
+
+            .student-sidebar {
+                width: auto;
+                padding: 15px;
+            }
+
+            .student-brand {
+                padding-bottom: 12px;
+            }
+
+            .student-nav {
+                display: flex;
+                flex-wrap: wrap;
+                margin-top: 12px;
+                gap: 5px;
+            }
+
+            .student-nav a {
+                padding: 9px;
+                font-size: 14px;
+            }
+
+            .student-header {
+                padding: 16px;
+            }
+
+            .student-content {
+                padding: 15px;
+            }
+
+            .student-panel {
+                padding: 17px;
+            }
+
+            .summary-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+
+            .summary-card {
+                padding: 14px;
+            }
+
+            .summary-card strong {
+                font-size: 21px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<div class="student-layout">
+
+    <aside class="student-sidebar">
+        <div class="student-brand">🎓 College Portal</div>
+
+        <nav class="student-nav">
+            <a href="/">⌂ &nbsp; Home</a>
+
+            <a href="{{ url_for('student_dashboard') }}" class="active">
+                📊 &nbsp; Dashboard
+            </a>
+
+            <a href="#request">📝 &nbsp; Attendance Request</a>
+            <a href="#summary">📈 &nbsp; Attendance Summary</a>
+            <a href="#records">📋 &nbsp; My Records</a>
+            <a href="{{ url_for('logout') }}">↪ &nbsp; Logout</a>
+        </nav>
+    </aside>
+
+    <main class="student-main">
+
+        <header class="student-header">
+            <h2>Student Dashboard</h2>
+            <span>Student Portal</span>
+        </header>
+
+        <div class="student-content">
+
+            <!-- Student Information -->
+            <section class="welcome-card">
+                <h1>Welcome, {{ student_name }}!</h1>
+                <p>
+                    Manage your attendance requests and check their status here.
+                </p>
+
+                <div class="student-info">
+                    <span>
+                        <strong>Roll Number:</strong> {{ roll_number }}
+                    </span>
+
+                    <span>
+                        <strong>Class:</strong> {{ class_name }}
+                    </span>
+                </div>
+            </section>
+
+            <!-- Attendance Summary -->
+            <section class="student-panel" id="summary">
+                <h2>📈 My Attendance Summary</h2>
+
+                <div class="summary-grid">
+
+                    <div class="summary-card">
+                        <span>Total Decided Classes</span>
+                        <strong>{{ total_classes }}</strong>
+                    </div>
+
+                    <div class="summary-card">
+                        <span>Present</span>
+                        <strong>{{ present_classes }}</strong>
+                    </div>
+
+                    <div class="summary-card">
+                        <span>Absent</span>
+                        <strong>{{ absent_classes }}</strong>
+                    </div>
+
+                    <div class="summary-card">
+                        <span>Attendance Percentage</span>
+                        <strong>{{ percentage }}%</strong>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Attendance Request Form -->
+            <section class="student-panel" id="request">
+                <h2>📝 Request Attendance</h2>
+
+                <p>Enter the subject and date for your attendance request.</p>
+
+                <form action="{{ url_for('attendance_request') }}"
+                      method="post">
+
+                    <label for="attendance_date">Attendance Date</label>
+
+                    <input
+                        type="date"
+                        id="attendance_date"
+                        name="attendance_date"
+                        required
+                    >
+
+                    <button type="submit">
+                        Send Attendance Request →
+                    </button>
+
+                </form>
+            </section>
+
+            <!-- Day-wise Attendance Records -->
+            <section class="student-panel" id="records">
+                <h2>📋 Day-wise Attendance Records</h2>
+
+                <p>
+                    Teacher ke decision ke baad yahan Present ya Absent dikhega.
+                </p>
+
+                {% if attendance_records %}
+
+                    <div class="student-table-wrap">
+                        <table class="student-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Attendance Status</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                {% for item in attendance_records %}
+                                <tr>
+
+                                    <td>{{ item.attendance_date }}</td>
+
+                                    <td>
+                                        {% if item.status == 'Approved' %}
+
+                                            <span class="status status-approved">
+                                                Present
+                                            </span>
+
+                                        {% elif item.status == 'Rejected' %}
+
+                                            <span class="status status-rejected">
+                                                Absent
+                                            </span>
+
+                                        {% else %}
+
+                                            <span class="status status-pending">
+                                                Pending
+                                            </span>
+
+                                        {% endif %}
+                                    </td>
+
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+
+                        </table>
+                    </div>
+
+                {% else %}
+
+                    <p>Abhi koi attendance record nahi hai.</p>
+
+                {% endif %}
+            </section>
+
+            <footer class="student-footer">
+                College Attendance Management System
+            </footer>
+
+        </div>
+    </main>
+</div>
+</body>
+</html>
+

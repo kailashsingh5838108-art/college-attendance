@@ -1,0 +1,34 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Student Registration</h1>
+        <p>Create your student account</p>
+
+        <form action="/student-register" method="post">
+            <input type="text" name="name" placeholder="Enter Full Name" required>
+
+            <input type="text" name="roll_number" placeholder="Enter Roll Number" required>
+
+            <input type="password" name="password" placeholder="Create Password" required>
+
+            <input type="text" name="class_name" placeholder="Enter Class" required>
+
+            <button type="submit">Register</button>
+        </form>
+
+        <p>Already registered? <a href="/student-login">Login here</a></p>
+        <p><a href="/">Back to Home</a></p>
+    </div>
+
+</body>
+</html>

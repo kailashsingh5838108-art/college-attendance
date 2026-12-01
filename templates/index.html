@@ -1,0 +1,317 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>College Attendance Portal</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .portal-layout {
+            display: flex;
+            min-height: 100vh;
+            margin: -0px;
+        }
+
+        .portal-sidebar {
+            width: 245px;
+            flex-shrink: 0;
+            background: #12346b;
+            color: white;
+            padding: 28px 18px;
+        }
+
+        .portal-brand {
+            font-size: 21px;
+            font-weight: 800;
+            padding: 8px 10px 28px;
+            border-bottom: 1px solid #35548a;
+        }
+
+        .portal-nav {
+            display: grid;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        .portal-nav a {
+            color: #e5edff;
+            text-decoration: none;
+            padding: 12px 14px;
+            border-radius: 9px;
+            display: block;
+        }
+
+        .portal-nav a:hover,
+        .portal-nav a.active {
+            background: #2563eb;
+            color: white;
+        }
+
+        .portal-main {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .portal-header {
+            min-height: 82px;
+            padding: 18px 32px;
+            background: white;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .portal-header h2 {
+            margin: 0;
+            color: #12346b;
+        }
+
+        .portal-content {
+            max-width: 1100px;
+            margin: auto;
+            padding: 35px;
+        }
+
+        .portal-welcome {
+            padding: 35px;
+            border-radius: 18px;
+            color: white;
+            background: linear-gradient(120deg, #1d4ed8, #3b82f6);
+        }
+
+        .portal-welcome h1 {
+            color: white;
+            margin: 0 0 12px;
+        }
+
+        .portal-welcome p {
+            max-width: 650px;
+            line-height: 1.8;
+        }
+
+        .portal-cards {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .portal-card {
+            background: white;
+            padding: 24px;
+            border: 1px solid #e2e8f0;
+            border-radius: 15px;
+            box-shadow: 0 5px 18px rgba(15, 23, 42, 0.05);
+        }
+
+        .portal-icon {
+            width: 48px;
+            height: 48px;
+            display: grid;
+            place-items: center;
+            border-radius: 12px;
+            background: #dbeafe;
+            color: #1d4ed8;
+            font-size: 23px;
+            margin-bottom: 16px;
+        }
+
+        .portal-card h3 {
+            margin: 0 0 8px;
+            color: #12346b;
+        }
+
+        .portal-card p {
+            color: #64748b;
+            min-height: 50px;
+        }
+
+        .portal-button {
+            display: inline-block;
+            padding: 11px 17px;
+            background: #2563eb;
+            color: white !important;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 700;
+        }
+
+        .portal-button:hover {
+            background: #1d4ed8;
+        }
+
+        .portal-footer {
+            text-align: center;
+            padding: 25px 10px;
+            color: #64748b;
+        }
+
+        @media (max-width: 850px) {
+            .portal-sidebar {
+                width: 200px;
+            }
+
+            .portal-content {
+                padding: 22px;
+            }
+
+            .portal-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .portal-layout {
+                display: block;
+            }
+
+            .portal-sidebar {
+                width: 100%;
+                padding: 15px;
+            }
+
+            .portal-brand {
+                padding-bottom: 12px;
+            }
+
+            .portal-nav {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 5px;
+                margin-top: 12px;
+            }
+
+            .portal-nav a {
+                padding: 9px 11px;
+                font-size: 14px;
+            }
+
+            .portal-header {
+                padding: 16px;
+            }
+
+            .portal-content {
+                padding: 16px;
+            }
+
+            .portal-welcome {
+                padding: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="portal-layout">
+
+    <!-- Sidebar -->
+    <aside class="portal-sidebar">
+        <div class="portal-brand">
+            🎓 College Portal
+        </div>
+
+        <nav class="portal-nav">
+            <a href="/" class="active">⌂ &nbsp; Home</a>
+            <a href="{{ url_for('student_login') }}">👨‍🎓 &nbsp; Student Login</a>
+            <a href="{{ url_for('teacher_login') }}">👨‍🏫 &nbsp; Teacher Login</a>
+            <a href="{{ url_for('admin_login') }}">⚙ &nbsp; Admin Login</a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="portal-main">
+
+        <header class="portal-header">
+            <div>
+                <h2>Attendance Management</h2>
+                <p style="margin: 4px 0 0; color: #64748b;">
+                    College Attendance Portal
+                </p>
+            </div>
+        </header>
+
+        <section class="portal-content">
+
+            <div class="portal-welcome">
+                <h1>Welcome to College Attendance Portal</h1>
+
+                <p>
+                    Manage attendance requests through one simple portal.
+                    Students can submit requests, teachers can review them,
+                    and administrators can manage student records.
+                </p>
+
+                <a class="portal-button"
+                   href="{{ url_for('student_login') }}">
+                    Get Started &rarr;
+                </a>
+            </div>
+
+            <h2>Choose Your Portal</h2>
+
+            <div class="portal-cards">
+
+                <div class="portal-card">
+                    <div class="portal-icon">🎓</div>
+                    <h3>Student Portal</h3>
+                    <p>
+                        Log in, submit attendance requests and check
+                        their current status.
+                    </p>
+
+                    <a class="portal-button"
+                       href="{{ url_for('student_login') }}">
+                        Student Login
+                    </a>
+                </div>
+
+                <div class="portal-card">
+                    <div class="portal-icon">👨‍🏫</div>
+                    <h3>Teacher Portal</h3>
+                    <p>
+                        Review student attendance requests and approve
+                        or reject pending requests.
+                    </p>
+
+                    <a class="portal-button"
+                       href="{{ url_for('teacher_login') }}">
+                        Teacher Login
+                    </a>
+                </div>
+
+                <div class="portal-card">
+                    <div class="portal-icon">⚙</div>
+                    <h3>Admin Portal</h3>
+                    <p>
+                        Search student records and manage registered
+                        students from the admin dashboard.
+                    </p>
+
+                    <a class="portal-button"
+                       href="{{ url_for('admin_login') }}">
+                        Admin Login
+                    </a>
+                </div>
+
+            </div>
+
+            <div class="portal-footer">
+                College Attendance Management System
+            </div>
+
+        </section>
+
+    </main>
+</div>
+
+</body>
+</html>
+

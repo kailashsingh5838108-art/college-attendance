@@ -1,0 +1,33 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Login</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Student Login</h1>
+        <p>Login to check your attendance</p>
+{% if error %}
+    <p style="color: red; font-weight: bold;">
+        {{ error }}
+    </p>
+{% endif %}
+        <form action="#" method="post">
+            <input type="text" name="roll" placeholder="Enter Roll Number" required>
+
+            <input type="password" name="password" placeholder="Enter Password" required>
+
+            <button type="submit">Login</button>
+        </form>
+
+        <p><a href="/">Back to Home</a></p>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,407 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Dashboard | College Portal</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        body {
+            margin: 0;
+            background: #f1f5fb;
+            font-family: Arial, sans-serif;
+        }
+
+        .teacher-layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .teacher-sidebar {
+            width: 235px;
+            flex-shrink: 0;
+            padding: 26px 16px;
+            color: white;
+            background: #12346b;
+            box-sizing: border-box;
+        }
+
+        .teacher-brand {
+            font-size: 21px;
+            font-weight: bold;
+            padding: 8px 10px 25px;
+            border-bottom: 1px solid #35548a;
+        }
+
+        .teacher-nav {
+            display: grid;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        .teacher-nav a {
+            display: block;
+            padding: 12px;
+            color: #e5edff;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+
+        .teacher-nav a:hover,
+        .teacher-nav a.active {
+            background: #2563eb;
+            color: white;
+        }
+
+        .teacher-main {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .teacher-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            padding: 20px 30px;
+            background: white;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .teacher-header h2 {
+            margin: 0;
+            color: #12346b;
+        }
+
+        .teacher-content {
+            max-width: 1150px;
+            margin: auto;
+            padding: 30px;
+        }
+
+        .teacher-welcome {
+            padding: 28px;
+            color: white;
+            background: linear-gradient(120deg, #1d4ed8, #3b82f6);
+            border-radius: 16px;
+            margin-bottom: 25px;
+        }
+
+        .teacher-welcome h1 {
+            color: white;
+            margin: 0 0 8px;
+        }
+
+        .teacher-welcome p {
+            margin-bottom: 0;
+            line-height: 1.6;
+        }
+
+        .request-heading {
+            color: #12346b;
+            margin: 25px 0 18px;
+        }
+
+        .request-count {
+            color: #64748b;
+            font-size: 15px;
+            font-weight: normal;
+        }
+
+        .attendance-card {
+            padding: 24px;
+            margin: 18px 0;
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 15px;
+            box-shadow: 0 5px 18px rgba(15, 23, 42, 0.05);
+        }
+
+        .attendance-card p {
+            margin: 12px 0;
+            color: #334155;
+            overflow-wrap: anywhere;
+        }
+
+        .attendance-card strong {
+            color: #12346b;
+        }
+
+        .teacher-status {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .teacher-status-pending {
+            color: #92400e;
+            background: #fef3c7;
+        }
+
+        .teacher-status-approved {
+            color: #166534;
+            background: #dcfce7;
+        }
+
+        .teacher-status-rejected {
+            color: #991b1b;
+            background: #fee2e2;
+        }
+
+        .teacher-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 22px;
+        }
+
+        .teacher-actions button {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 9px;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .teacher-actions .approve-btn {
+            background: #16a34a;
+            color: white;
+        }
+
+        .teacher-actions .approve-btn:hover {
+            background: #15803d;
+        }
+
+        .teacher-actions .reject-btn {
+            background: #dc2626;
+            color: white;
+        }
+
+        .teacher-actions .reject-btn:hover {
+            background: #b91c1c;
+        }
+
+        .teacher-empty {
+            padding: 35px 20px;
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 15px;
+            text-align: center;
+            color: #64748b;
+        }
+
+        .teacher-empty h3 {
+            color: #12346b;
+        }
+
+        .teacher-footer {
+            padding: 25px;
+            text-align: center;
+            color: #64748b;
+        }
+
+        @media (max-width: 650px) {
+            .teacher-layout {
+                display: block;
+            }
+
+            .teacher-sidebar {
+                width: 100%;
+                padding: 15px;
+            }
+
+            .teacher-brand {
+                padding-bottom: 12px;
+            }
+
+            .teacher-nav {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 5px;
+                margin-top: 12px;
+            }
+
+            .teacher-nav a {
+                padding: 9px;
+                font-size: 14px;
+            }
+
+            .teacher-header {
+                padding: 16px;
+                flex-wrap: wrap;
+            }
+
+            .teacher-content {
+                padding: 15px;
+            }
+
+            .teacher-welcome {
+                padding: 22px;
+            }
+
+            .attendance-card {
+                padding: 18px;
+            }
+
+            .teacher-actions button {
+                padding: 12px 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<div class="teacher-layout">
+
+    <aside class="teacher-sidebar">
+        <div class="teacher-brand">🎓 College Portal</div>
+
+        <nav class="teacher-nav">
+            <a href="{{ url_for('home') }}">⌂ &nbsp; Home</a>
+
+            <a href="{{ url_for('teacher_dashboard') }}" class="active">
+                📋 &nbsp; Attendance Requests
+            </a>
+
+            <a href="{{ url_for('teacher_logout') }}">
+                ↪ &nbsp; Logout
+            </a>
+        </nav>
+    </aside>
+
+    <main class="teacher-main">
+
+        <header class="teacher-header">
+            <h2>Teacher Dashboard</h2>
+            <span>Teacher Portal</span>
+        </header>
+
+        <div class="teacher-content">
+
+            <section class="teacher-welcome">
+                <h1>Attendance Management</h1>
+                <p>
+                    Review student attendance requests and approve or reject
+                    pending requests.
+                </p>
+            </section>
+
+            <h2 class="request-heading">
+                Student Attendance Requests
+
+                {% if requests %}
+                    <span class="request-count">
+                        ({{ requests|length }} requests)
+                    </span>
+                {% endif %}
+            </h2>
+
+            {% if requests %}
+
+                {% for item in requests %}
+
+                    <div class="attendance-card">
+
+                        <p>
+                            <strong>Student:</strong>
+                            {{ item.name }}
+                        </p>
+
+                        <p>
+                            <strong>Roll Number:</strong>
+                            {{ item.roll_number }}
+                        </p>
+
+                        <p>
+                            <strong>Class:</strong>
+                            {{ item.class_name|default('Not available', true) }}
+                        </p>
+
+                        <p>
+                            <strong>Date:</strong>
+                            {{ item.attendance_date }}
+                        </p>
+
+                        <p>
+                            <strong>Status:</strong>
+
+                            {% if item.status == 'Approved' %}
+                                <span class="teacher-status teacher-status-approved">
+                                    Approved — Student Present
+                                </span>
+
+                            {% elif item.status == 'Rejected' %}
+                                <span class="teacher-status teacher-status-rejected">
+                                    Rejected — Student Absent
+                                </span>
+
+                            {% else %}
+                                <span class="teacher-status teacher-status-pending">
+                                    Pending — Waiting for Teacher
+                                </span>
+                            {% endif %}
+                        </p>
+
+                        {% if item.status == 'Pending' %}
+
+                            <form class="teacher-actions"
+                                  action="{{ url_for('update_attendance') }}"
+                                  method="post">
+
+                                <input type="hidden"
+                                       name="attendance_id"
+                                       value="{{ item.id }}">
+
+                                <button type="submit"
+                                        name="status"
+                                        value="Approved"
+                                        class="approve-btn">
+                                    ✓ Approve
+                                </button>
+
+                                <button type="submit"
+                                        name="status"
+                                        value="Rejected"
+                                        class="reject-btn">
+                                    ✕ Reject
+                                </button>
+
+                            </form>
+
+                        {% endif %}
+
+                    </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <div class="teacher-empty">
+                    <h3>No Attendance Requests</h3>
+                    <p>
+                        No requests are available yet.
+                        Student requests will appear here.
+                    </p>
+                </div>
+
+            {% endif %}
+
+            <footer class="teacher-footer">
+                College Attendance Management System
+            </footer>
+
+        </div>
+    </main>
+</div>
+</body>
+</html>
+
